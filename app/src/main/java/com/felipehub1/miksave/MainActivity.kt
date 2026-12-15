@@ -47,13 +47,13 @@ class MainActivity : Activity() {
         GradientDrawable.Orientation.LEFT_RIGHT, intArrayOf(c1, c2)
     ).apply { cornerRadius = dp(16).toFloat() }
 
-    private fun makeButton(text: String, c1: Int, c2: Int) = Button(this).apply {
+    private fun makeButton(text: String, c1: String, c2: String) = Button(this).apply {
         this.text = text
         setTextColor(Color.WHITE)
         textSize = 16f
         typeface = Typeface.DEFAULT_BOLD
         isAllCaps = false
-        background = gradBtn(c1, c2)
+        background = gradBtn(Color.parseColor(c1), Color.parseColor(c2))
         layoutParams = LinearLayout.LayoutParams(
             ViewGroup.LayoutParams.MATCH_PARENT, dp(56)
         ).apply { topMargin = dp(14) }
