@@ -215,6 +215,8 @@ class MainActivity : Activity() {
     }
 
     private fun download(url: String, ext: String) {
+        val cm = getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
+        cm.setPrimaryClip(android.content.ClipData.newPlainText("titulo", videoTitle))
         try {
             val safe = videoTitle.replace(Regex("[^A-Za-z0-9 _-]"), "").trim()
                 .take(40).ifBlank { "tiktok" }
@@ -226,7 +228,7 @@ class MainActivity : Activity() {
                 .addRequestHeader("User-Agent", "Mozilla/5.0")
             if (Build.VERSION.SDK_INT >= 29) req.setAllowedOverMetered(true)
             (getSystemService(Context.DOWNLOAD_SERVICE) as DownloadManager).enqueue(req)
-            Toast.makeText(this, "Baixando $ext... veja nas notificações", Toast.LENGTH_LONG).show()
+            Toast.makeText(this, "Título copiado! Baixando $ext...", Toast.LENGTH_LONG).show()
         } catch (e: Exception) {
             Toast.makeText(this, "Erro ao baixar: ${e.message}", Toast.LENGTH_LONG).show()
         }
